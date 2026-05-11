@@ -274,7 +274,28 @@
     font-family: var(--mono);
     font-size: 0.7rem;
     color: var(--subtle);
-    margin-bottom: 1rem;
+  }
+
+  .project-meta {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem; flex-wrap: wrap;
+  }
+
+  .project-company {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+
+  .private-badge {
+    font-size: 0.65rem;
+    font-family: var(--mono);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.05);
+    color: var(--subtle);
+    border: 1px solid var(--border);
   }
 
   .project-title {
@@ -651,7 +672,11 @@
 
   <div class="projects-grid">
     <div class="project-card">
-      <div class="project-num">01</div>
+      <div class="project-meta">
+        <span class="project-num">01</span>
+        <span class="project-company">Systech Ltd</span>
+        <span class="private-badge">Private</span>
+      </div>
       <div class="project-title">Pension Management System Modernization</div>
       <div class="project-desc">Led end-to-end modernization of a large-scale pension platform. Upgraded Java 7 → Java 11, migrated to Spring Boot, and modernized the frontend from EXT JS 3 → EXT JS 7. Improved batch processing performance and prepared the architecture for microservices.</div>
       <div class="project-stack">
@@ -664,7 +689,11 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">02</div>
+      <div class="project-meta">
+        <span class="project-num">02</span>
+        <span class="project-company">Systech Ltd</span>
+        <span class="private-badge">Private</span>
+      </div>
       <div class="project-title">Secure Financial API Integration</div>
       <div class="project-desc">Implemented secure third-party financial integrations using SHA256withRSA signature verification, structured API communication, and enterprise-grade authorization headers. Reduced API retrieval times to under 5 seconds while maintaining strict security standards.</div>
       <div class="project-stack">
@@ -677,7 +706,11 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">03</div>
+      <div class="project-meta">
+        <span class="project-num">03</span>
+        <span class="project-company">Systech Ltd</span>
+        <span class="private-badge">Private</span>
+      </div>
       <div class="project-title">CI/CD Pipeline Modernization</div>
       <div class="project-desc">Led the implementation of automated deployment pipelines integrating Kubernetes and Terraform, significantly reducing deployment errors and manual release overhead across multiple environments.</div>
       <div class="project-stack">
@@ -690,8 +723,12 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">04</div>
-      <div class="project-title">Enterprise Reporting & Analytics Platform</div>
+      <div class="project-meta">
+        <span class="project-num">04</span>
+        <span class="project-company">Systech Ltd</span>
+        <span class="private-badge">Private</span>
+      </div>
+      <div class="project-title">Enterprise Reporting &amp; Analytics Platform</div>
       <div class="project-desc">Built and maintained enterprise-grade reporting solutions supporting business-critical decision making. Developed analytics dashboards and optimized complex SQL queries across Oracle and PostgreSQL environments.</div>
       <div class="project-stack">
         <span class="tag">Oracle BI</span>
@@ -703,9 +740,13 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">05</div>
+      <div class="project-meta">
+        <span class="project-num">05</span>
+        <span class="project-company">Hikaya</span>
+        <span class="private-badge">Private</span>
+      </div>
       <div class="project-title">Project Management Platform</div>
-      <div class="project-desc">Contributed to the development and maintenance of a workflow coordination platform. Handled backend feature development, database optimization, and reporting integration supporting 5,000+ concurrent users.</div>
+      <div class="project-desc">Contributed to the development and maintenance of Hikaya's workflow coordination platform used by international NGOs and development organizations. Handled backend feature development, database optimization, and reporting integration supporting 5,000+ concurrent users.</div>
       <div class="project-stack">
         <span class="tag">Python</span>
         <span class="tag">Django</span>
@@ -715,7 +756,11 @@
     </div>
 
     <div class="project-card">
-      <div class="project-num">06</div>
+      <div class="project-meta">
+        <span class="project-num">06</span>
+        <span class="project-company">Systech Ltd</span>
+        <span class="private-badge">Private</span>
+      </div>
       <div class="project-title">Kafka Event Streaming Integration</div>
       <div class="project-desc">Designed and implemented Apache Kafka-based event streaming for decoupled, asynchronous communication between enterprise microservices, improving system resilience and throughput.</div>
       <div class="project-stack">
@@ -738,7 +783,7 @@
     <div class="timeline-item">
       <div class="timeline-date">2022 – Present</div>
       <div class="timeline-role">Senior Software Engineer</div>
-      <div class="timeline-company">Enterprise Software — Nairobi, Kenya (Remote-capable)</div>
+      <div class="timeline-company">Systech Ltd — Nairobi, Kenya</div>
       <ul class="timeline-bullets">
         <li>Led a team of 8 engineers delivering backend and platform modernization initiatives</li>
         <li>Implemented DevSecOps practices including automated security scanning and IaC with Terraform</li>
@@ -751,7 +796,7 @@
     <div class="timeline-item">
       <div class="timeline-date">2019 – 2022</div>
       <div class="timeline-role">Software Engineer</div>
-      <div class="timeline-company">Pension & Financial Systems</div>
+      <div class="timeline-company">Systech Ltd — Nairobi, Kenya</div>
       <ul class="timeline-bullets">
         <li>Led the full modernization of a legacy pension management platform (Java 7 → Java 11, Spring Boot)</li>
         <li>Modernized frontend from EXT JS 3 to EXT JS 7, improving UX and maintainability</li>
@@ -763,11 +808,11 @@
     <div class="timeline-item">
       <div class="timeline-date">2017 – 2019</div>
       <div class="timeline-role">Junior Software Engineer</div>
-      <div class="timeline-company">Software Development</div>
+      <div class="timeline-company">Hikaya — Nairobi, Kenya</div>
       <ul class="timeline-bullets">
-        <li>Developed backend features using Java and Spring Framework</li>
-        <li>Maintained Oracle and PostgreSQL database schemas and wrote optimized SQL</li>
-        <li>Contributed to integrations with third-party enterprise systems</li>
+        <li>Contributed to the development and maintenance of Hikaya's project management platform</li>
+        <li>Developed backend features using Python/Django and maintained PostgreSQL databases</li>
+        <li>Wrote optimized SQL queries and contributed to reporting integrations</li>
         <li>Participated in Agile sprints, code reviews, and cross-functional collaboration</li>
       </ul>
     </div>
