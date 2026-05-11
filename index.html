@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reuben Kitaka — Senior Software Engineer</title>
+<meta name="description" content="Senior Software Engineer specializing in backend systems, platform engineering, DevSecOps, and AI integration." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #09090b;
+    --bg2: #111113;
+    --bg3: #18181b;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #fafafa;
+    --muted: #a1a1aa;
+    --subtle: #52525b;
+    --accent: #22d3ee;
+    --accent2: #818cf8;
+    --accent3: #34d399;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(9,9,11,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.875rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(34,211,238,0.08);
+    border: 1px solid rgba(34,211,238,0.2);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag::before { content: '▸'; font-size: 0.6rem; }
+
+  h1 {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-ghost:hover { background: var(--bg3); border-color: var(--border2); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-label::before { content: '//'; opacity: 0.5; }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 520px;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    padding: 1.75rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--bg3); }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-category {
+    font-size: 0.75rem;
+    font-family: var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+
+  .tag {
+    font-size: 0.72rem;
+    font-family: var(--mono);
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .tag.cyan { background: rgba(34,211,238,0.1); color: var(--accent); border-color: rgba(34,211,238,0.2); }
+  .tag.indigo { background: rgba(129,140,248,0.1); color: var(--accent2); border-color: rgba(129,140,248,0.2); }
+  .tag.green { background: rgba(52,211,153,0.1); color: var(--accent3); border-color: rgba(52,211,153,0.2); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--subtle);
+    margin-bottom: 1rem;
+  }
+
+  .project-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .project-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: auto;
+  }
+
+  /* TIMELINE / EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    padding-left: 2rem;
+    padding-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -4px; top: 6px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(34,211,238,0.15);
+  }
+
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-role {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 0.2rem;
+  }
+
+  /* ABOUT / PHILOSOPHY */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+  }
+
+  .about-card.wide { grid-column: 1 / -1; }
+
+  .about-card-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.65rem;
+  }
+
+  .about-card-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* CURRENTLY LEARNING */
+  .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .learning-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+
+  .learning-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent3);
+    margin-top: 0.3rem;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(52,211,153,0.5);
+  }
+
+  .learning-item-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .learning-item-desc {
+    font-size: 0.775rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-section .section-title {
+    margin-bottom: 1rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+    background: var(--bg2);
+  }
+  .contact-link:hover { color: var(--text); border-color: var(--accent); background: rgba(34,211,238,0.06); }
+
+  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.775rem;
+    color: var(--subtle);
+    font-family: var(--mono);
+  }
+
+  /* GLOW ORBS */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 400px; height: 400px; background: #22d3ee; top: -100px; right: -100px; }
+  .orb-2 { width: 300px; height: 300px; background: #818cf8; bottom: 200px; left: -80px; }
+
+  /* SCROLL FADE */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    section { padding: 4rem 1.25rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">rk.dev</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-tag">Available for Senior Engineering Roles</span>
+  <h1>
+    Reuben<br />
+    <span class="gradient-text">Kitaka</span>
+  </h1>
+  <p class="hero-sub">
+    Senior Software Engineer with 7+ years building and modernizing enterprise systems. Specializing in backend engineering, platform architecture, DevSecOps, and AI-integrated systems.
+  </p>
+  <div class="hero-cta">
+    <a href="mailto:reukitaka@gmail.com" class="btn btn-primary">Get in touch</a>
+    <a href="https://github.com/ReuKitaka" target="_blank" class="btn btn-ghost">View GitHub →</a>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <span class="stat-num">7+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div>
+      <span class="stat-num">5K+</span>
+      <span class="stat-label">Concurrent Users Supported</span>
+    </div>
+    <div>
+      <span class="stat-num">8</span>
+      <span class="stat-label">Engineers Led</span>
+    </div>
+    <div>
+      <span class="stat-num">&lt;5s</span>
+      <span class="stat-label">API Response Time (Optimized)</span>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="section-desc">Full-stack enterprise engineering with a focus on scalable backends, secure integrations, and modern infrastructure.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-category">Core Backend</div>
+      <div class="skill-title">Backend Engineering</div>
+      <div class="skill-tags">
+        <span class="tag cyan">Java</span>
+        <span class="tag cyan">Spring Boot</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Microservices</span>
+        <span class="tag">Ruby on Rails</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-category">Data</div>
+      <div class="skill-title">Databases & Analytics</div>
+      <div class="skill-tags">
+        <span class="tag cyan">PostgreSQL</span>
+        <span class="tag cyan">Oracle</span>
+        <span class="tag">SQL Optimization</span>
+        <span class="tag">Jasper Reports</span>
+        <span class="tag">Oracle BI</span>
+        <span class="tag">Logi Analytics</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-category">Security</div>
+      <div class="skill-title">Application Security</div>
+      <div class="skill-tags">
+        <span class="tag indigo">RSA Signing</span>
+        <span class="tag indigo">API Security</span>
+        <span class="tag indigo">Auth Flows</span>
+        <span class="tag">Secure Integrations</span>
+        <span class="tag">DevSecOps</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-category">Infrastructure</div>
+      <div class="skill-title">Platform & DevOps</div>
+      <div class="skill-tags">
+        <span class="tag cyan">Kubernetes</span>
+        <span class="tag cyan">Terraform</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Docker</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-category">Frontend</div>
+      <div class="skill-title">Frontend Engineering</div>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">EXT JS</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">UI Modernization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-category">Emerging</div>
+      <div class="skill-title">AI & Modern Systems</div>
+      <div class="skill-tags">
+        <span class="tag green">LLM Integration</span>
+        <span class="tag green">AI Tooling</span>
+        <span class="tag green">Prompt Engineering</span>
+        <span class="tag">Python</span>
+        <span class="tag">Vector DBs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="fade-in">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-desc">Enterprise systems, secure integrations, and platform modernization at scale.</p>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Pension Management System Modernization</div>
+      <div class="project-desc">Led end-to-end modernization of a large-scale pension platform. Upgraded Java 7 → Java 11, migrated to Spring Boot, and modernized the frontend from EXT JS 3 → EXT JS 7. Improved batch processing performance and prepared the architecture for microservices.</div>
+      <div class="project-stack">
+        <span class="tag cyan">Java 11</span>
+        <span class="tag cyan">Spring Boot</span>
+        <span class="tag">Oracle DB</span>
+        <span class="tag">EXT JS 7</span>
+        <span class="tag">Jasper Reports</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Secure Financial API Integration</div>
+      <div class="project-desc">Implemented secure third-party financial integrations using SHA256withRSA signature verification, structured API communication, and enterprise-grade authorization headers. Reduced API retrieval times to under 5 seconds while maintaining strict security standards.</div>
+      <div class="project-stack">
+        <span class="tag indigo">RSA Signing</span>
+        <span class="tag cyan">Spring Boot</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">JSON</span>
+        <span class="tag">OAuth2</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">CI/CD Pipeline Modernization</div>
+      <div class="project-desc">Led the implementation of automated deployment pipelines integrating Kubernetes and Terraform, significantly reducing deployment errors and manual release overhead across multiple environments.</div>
+      <div class="project-stack">
+        <span class="tag cyan">Kubernetes</span>
+        <span class="tag cyan">Terraform</span>
+        <span class="tag">Docker</span>
+        <span class="tag">GCP</span>
+        <span class="tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-title">Enterprise Reporting & Analytics Platform</div>
+      <div class="project-desc">Built and maintained enterprise-grade reporting solutions supporting business-critical decision making. Developed analytics dashboards and optimized complex SQL queries across Oracle and PostgreSQL environments.</div>
+      <div class="project-stack">
+        <span class="tag">Oracle BI</span>
+        <span class="tag">Jasper Reports</span>
+        <span class="tag">Logi Analytics</span>
+        <span class="tag">SQL</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-title">Project Management Platform</div>
+      <div class="project-desc">Contributed to the development and maintenance of a workflow coordination platform. Handled backend feature development, database optimization, and reporting integration supporting 5,000+ concurrent users.</div>
+      <div class="project-stack">
+        <span class="tag">Python</span>
+        <span class="tag">Django</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-title">Kafka Event Streaming Integration</div>
+      <div class="project-desc">Designed and implemented Apache Kafka-based event streaming for decoupled, asynchronous communication between enterprise microservices, improving system resilience and throughput.</div>
+      <div class="project-stack">
+        <span class="tag cyan">Kafka</span>
+        <span class="tag cyan">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Microservices</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Experience</h2>
+  <p class="section-desc">7+ years of delivering reliable enterprise software across backend, platform, and security domains.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">2022 – Present</div>
+      <div class="timeline-role">Senior Software Engineer</div>
+      <div class="timeline-company">Enterprise Software — Nairobi, Kenya (Remote-capable)</div>
+      <ul class="timeline-bullets">
+        <li>Led a team of 8 engineers delivering backend and platform modernization initiatives</li>
+        <li>Implemented DevSecOps practices including automated security scanning and IaC with Terraform</li>
+        <li>Architected secure financial API integrations using RSA signature verification</li>
+        <li>Optimized API response times to under 5 seconds across high-traffic endpoints</li>
+        <li>Guided junior engineers and established code review standards across teams</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2019 – 2022</div>
+      <div class="timeline-role">Software Engineer</div>
+      <div class="timeline-company">Pension & Financial Systems</div>
+      <ul class="timeline-bullets">
+        <li>Led the full modernization of a legacy pension management platform (Java 7 → Java 11, Spring Boot)</li>
+        <li>Modernized frontend from EXT JS 3 to EXT JS 7, improving UX and maintainability</li>
+        <li>Built enterprise reporting dashboards using Oracle BI and Jasper Reports</li>
+        <li>Supported systems serving 5,000+ concurrent users without downtime</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2017 – 2019</div>
+      <div class="timeline-role">Junior Software Engineer</div>
+      <div class="timeline-company">Software Development</div>
+      <ul class="timeline-bullets">
+        <li>Developed backend features using Java and Spring Framework</li>
+        <li>Maintained Oracle and PostgreSQL database schemas and wrote optimized SQL</li>
+        <li>Contributed to integrations with third-party enterprise systems</li>
+        <li>Participated in Agile sprints, code reviews, and cross-functional collaboration</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="fade-in">
+  <div class="section-label">Philosophy</div>
+  <h2 class="section-title">About & Approach</h2>
+  <p class="section-desc">Engineering values I bring to every team and system.</p>
+
+  <div class="about-grid">
+    <div class="about-card wide">
+      <div class="about-card-label">Who I am</div>
+      <p class="about-card-text">
+        I'm a Senior Software Engineer based in Nairobi, Kenya, with over 7 years of experience building and scaling enterprise systems. My background spans backend engineering, platform modernization, DevSecOps, and secure system design. I'm currently deepening my specialization in application security and AI-integrated systems, motivated by the belief that the most valuable engineers in the next decade will sit at the intersection of robust infrastructure and intelligent software.
+      </p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">Engineering Philosophy</div>
+      <p class="about-card-text">I believe in systems that are simple, maintainable, and secure by design. I optimize for long-term team velocity over short-term complexity. I care deeply about the engineers who come after me — leaving code, documentation, and architecture better than I found it.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-card-label">How I work</div>
+      <p class="about-card-text">I take ownership of features from discovery to production. I collaborate closely with product, design, and infrastructure teams and communicate tradeoffs clearly. I enjoy ambiguous problems and messy legacy systems — they're where the most meaningful engineering happens.</p>
+    </div>
+  </div>
+
+  <!-- Currently Learning -->
+  <div style="margin-top: 3rem;">
+    <div class="section-label" style="margin-bottom: 1.25rem;">Currently Learning</div>
+    <div class="learning-grid">
+      <div class="learning-item">
+        <div class="learning-dot"></div>
+        <div>
+          <div class="learning-item-title">Application Security</div>
+          <div class="learning-item-desc">Secure coding, penetration testing fundamentals, SIEM, and security compliance frameworks</div>
+        </div>
+      </div>
+      <div class="learning-item">
+        <div class="learning-dot"></div>
+        <div>
+          <div class="learning-item-title">LLM Systems & AI Engineering</div>
+          <div class="learning-item-desc">RAG pipelines, vector databases, AI agent orchestration, and LLM evaluation frameworks</div>
+        </div>
+      </div>
+      <div class="learning-item">
+        <div class="learning-dot"></div>
+        <div>
+          <div class="learning-item-title">Kotlin & Multiplatform</div>
+          <div class="learning-item-desc">Transitioning Java expertise to Kotlin for backend and cross-platform systems</div>
+        </div>
+      </div>
+      <div class="learning-item">
+        <div class="learning-dot"></div>
+        <div>
+          <div class="learning-item-title">Cloud-Native Architecture</div>
+          <div class="learning-item-desc">Deepening Kubernetes, GCP, and cloud-native design patterns in production environments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section fade-in" id="contact">
+  <div class="section-label" style="justify-content: center;">Contact</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p style="color: var(--muted); font-size: 1rem; margin-top: 0.5rem;">
+    Open to senior engineering roles in backend, platform, security, and AI-adjacent systems.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:reukitaka@gmail.com" class="contact-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+      reukitaka@gmail.com
+    </a>
+    <a href="https://github.com/ReuKitaka" target="_blank" class="contact-link">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+      GitHub
+    </a>
+    <a href="https://gitlab.com/reubenkitaka" target="_blank" class="contact-link">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 01-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 014.82 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0118.6 2a.43.43 0 01.58 0 .42.42 0 01.11.18l2.44 7.51L23 13.45a.84.84 0 01-.35.94z"/></svg>
+      GitLab
+    </a>
+    <a href="https://www.linkedin.com/in/reuben-kitaka-12b54279/" target="_blank" class="contact-link">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+  </div>
+</div>
+
+<footer>
+  built by reuben kitaka · nairobi, kenya · 2025
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
